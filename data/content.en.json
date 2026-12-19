@@ -1,9 +1,9 @@
 {
   "seo": {
     "title": "Tawer Academy — English Courses for Every Level",
-    "description": "Live online English courses for kids, teens and adults, A1 to C1: General, Business, IELTS, STEP & TOEFL. Free placement test and free trial lesson.",
+    "description": "Live online English courses for kids, teens and adults, A1 to C1: General, Business, IELTS, STEP & TOEFL. Book a free trial lesson today.",
     "shareTitle": "Tawer Academy — English Courses for Every Level",
-    "shareDescription": "Small classes, certified teachers and a clear path from A1 to C1. Find your level in 3 minutes and book a free trial lesson."
+    "shareDescription": "Small classes, certified teachers and a clear path from A1 to C1. Book a free trial lesson and meet your teacher."
   },
   "contact": {
     "phone": "+000 00 000 000",
@@ -29,7 +29,7 @@
     "label": "English courses · A1 to C1 · Live online",
     "title": "Speak English with [[confidence]], at every level.",
     "text": "Tawer Academy helps kids, teens and adults go from their first words to fluent conversation, with certified teachers, small classes of up to 8 students and a clear path you can follow.",
-    "button1": "Find my level, free",
+    "button1": "Book a free trial lesson",
     "button2": "Explore courses",
     "rating": "4.9",
     "ratingText": "from 412 reviews by 2,500+ students",
@@ -40,22 +40,11 @@
     "certTitle": "Certified",
     "certText": "CEFR-aligned levels"
   },
-  "exams": {
-    "label": "We prepare students for",
-    "items": [
-      "IELTS Academic",
-      "IELTS General",
-      "TOEFL iBT",
-      "Cambridge B2 First",
-      "Cambridge C1 Advanced",
-      "Duolingo English Test"
-    ]
-  },
   "about": {
     "label": "About Tawer Academy",
     "title": "Built by teachers who wanted English to [[feel alive]].",
     "text": "Tawer means growth. We help learners of every age turn English from a school subject into a skill they **actually use**, in their studies, at work and abroad.",
-    "years": 9,
+    "years": 6,
     "yearsText": "years\nteaching English",
     "storyTitle": "Our story, since 2017",
     "storyText": "It started with two teachers, one rented classroom and six students who were tired of memorising grammar tables. We built every lesson around real conversation, and word spread. Today Tawer teaches learners from age 6 to 60 in live online classes, wherever they are.",
@@ -157,7 +146,9 @@
         "img": "1522202176988-66273c2fd55f",
         "desc": "Grammar, vocabulary, listening and lots of speaking in a structured CEFR course.",
         "badge": "Best seller",
-        "action": "whatsapp"
+        "action": "whatsapp",
+        "status": "available",
+        "hidden": false
       },
       {
         "cat": "adults",
@@ -169,31 +160,51 @@
         "img": "1543269865-cbf427effbad",
         "desc": "Discussion-based classes to build fluency, pronunciation and confidence.",
         "badge": "",
-        "action": "whatsapp"
+        "action": "whatsapp",
+        "status": "available",
+        "hidden": false
       },
       {
         "cat": "exam",
         "title": "IELTS Preparation",
         "level": "B1 – C1",
-        "dur": "8 weeks",
+        "dur": "About 8 weeks",
         "mode": "Live online",
         "price": 299,
         "img": "1434030216411-0b793f4b4173",
         "desc": "Strategies for all four papers, weekly mock tests and marked writing tasks.",
-        "badge": "Avg. band 7.0",
-        "action": "whatsapp"
+        "badge": "",
+        "action": "whatsapp",
+        "status": "available",
+        "hidden": false
       },
       {
         "cat": "exam",
-        "title": "TOEFL iBT Preparation",
-        "level": "B2 – C1",
-        "dur": "8 weeks",
+        "title": "TOEFL ITP Preparation",
+        "level": "B1 – C1",
+        "dur": "About 6 weeks",
         "mode": "Live online",
         "price": 299,
         "img": "1606761568499-6d2451b23c66",
-        "desc": "Integrated tasks, note-taking and timed practice on real test formats.",
+        "desc": "Listening, structure and reading practice on real TOEFL ITP question types.",
         "badge": "",
-        "action": "whatsapp"
+        "action": "whatsapp",
+        "status": "soon",
+        "hidden": false
+      },
+      {
+        "cat": "exam",
+        "title": "STEP Preparation",
+        "level": "All levels",
+        "dur": "About 6 weeks",
+        "mode": "Live online",
+        "price": null,
+        "img": "1517486808906-6ca8b3f04846",
+        "desc": "Practice for the Saudi STEP test: reading, structure, listening and compositional analysis.",
+        "badge": "",
+        "action": "whatsapp",
+        "status": "available",
+        "hidden": false
       },
       {
         "cat": "business",
@@ -205,7 +216,9 @@
         "img": "1552664730-d307ca884978",
         "desc": "Emails, meetings, presentations and negotiations for your career.",
         "badge": "",
-        "action": "whatsapp"
+        "action": "whatsapp",
+        "status": "soon",
+        "hidden": false
       },
       {
         "cat": "business",
@@ -217,7 +230,9 @@
         "img": "1600880292203-757bb62b4baf",
         "desc": "Tailored programmes for teams, with level testing and progress reporting.",
         "badge": "",
-        "action": "corporate"
+        "action": "corporate",
+        "status": "soon",
+        "hidden": false
       },
       {
         "cat": "kids",
@@ -229,7 +244,9 @@
         "img": "1503676260728-1c00da094a0b",
         "desc": "Games, stories and projects that make English fun. Max 6 per class.",
         "badge": "Ages 6+",
-        "action": "whatsapp"
+        "action": "whatsapp",
+        "status": "available",
+        "hidden": false
       },
       {
         "cat": "kids",
@@ -241,153 +258,9 @@
         "img": "1571260899304-425eee4c7efc",
         "desc": "School support, speaking practice and a head start on IELTS / Cambridge.",
         "badge": "",
-        "action": "whatsapp"
-      }
-    ]
-  },
-  "test": {
-    "label": "Free placement test",
-    "title": "What's your English level? Find out in [[3 minutes]].",
-    "text": "Answer 10 quick questions. We'll estimate your CEFR level and recommend the course that fits you. No sign-up needed.",
-    "perks": [
-      "About 3 minutes",
-      "Instant result, A1 to C1",
-      "Speaking check in your free trial"
-    ],
-    "startTitle": "Ready to find your level?",
-    "startText": "10 grammar & vocabulary questions, from beginner to advanced. Don't guess. If you don't know, choose \"I don't know\".",
-    "questions": [
-      {
-        "q": "She ___ a teacher at the local school.",
-        "a": [
-          "are",
-          "is",
-          "am",
-          "be"
-        ],
-        "c": 1
-      },
-      {
-        "q": "I ___ to the cinema with my friends last weekend.",
-        "a": [
-          "go",
-          "gone",
-          "went",
-          "going"
-        ],
-        "c": 2
-      },
-      {
-        "q": "If it rains tomorrow, we ___ at home.",
-        "a": [
-          "stay",
-          "will stay",
-          "stayed",
-          "would stayed"
-        ],
-        "c": 1
-      },
-      {
-        "q": "I've lived in this city ___ 2019.",
-        "a": [
-          "for",
-          "from",
-          "during",
-          "since"
-        ],
-        "c": 3
-      },
-      {
-        "q": "By the time we arrived, the film ___.",
-        "a": [
-          "had already started",
-          "has already started",
-          "already starts",
-          "was already start"
-        ],
-        "c": 0
-      },
-      {
-        "q": "I wish I ___ more free time to read.",
-        "a": [
-          "have",
-          "had",
-          "will have",
-          "having"
-        ],
-        "c": 1
-      },
-      {
-        "q": "He suggested ___ a taxi because it was late.",
-        "a": [
-          "to take",
-          "take",
-          "taking",
-          "took"
-        ],
-        "c": 2
-      },
-      {
-        "q": "The meeting was ___ because the manager was ill.",
-        "a": [
-          "called off",
-          "called up",
-          "called out",
-          "called in"
-        ],
-        "c": 0
-      },
-      {
-        "q": "Hardly ___ the house when it started to pour.",
-        "a": [
-          "I had left",
-          "had I left",
-          "I left",
-          "did I left"
-        ],
-        "c": 1
-      },
-      {
-        "q": "His explanation was so ___ that nobody could follow it.",
-        "a": [
-          "concise",
-          "candid",
-          "convoluted",
-          "cordial"
-        ],
-        "c": 2
-      }
-    ],
-    "results": [
-      {
-        "code": "A1",
-        "name": "Beginner",
-        "course": "General English · A1",
-        "text": "You're at the start of your journey. Perfect! Our A1 course builds strong foundations with lots of speaking from day one."
-      },
-      {
-        "code": "A2",
-        "name": "Elementary",
-        "course": "General English · A2",
-        "text": "You can handle simple everyday English. A2 will get you talking about your life, work and travel with confidence."
-      },
-      {
-        "code": "B1",
-        "name": "Intermediate",
-        "course": "General English · B1 or Conversation English",
-        "text": "You're an independent user. Now it's time to build fluency and express opinions naturally."
-      },
-      {
-        "code": "B2",
-        "name": "Upper-Intermediate",
-        "course": "General English · B2, IELTS or Business English",
-        "text": "Strong level! B2 opens doors to university and international jobs. Exam prep is a great next step."
-      },
-      {
-        "code": "C1",
-        "name": "Advanced",
-        "course": "C1 Advanced, IELTS 7+ or Business English",
-        "text": "Impressive! Polish nuance, idioms and academic writing for top exam scores and professional life."
+        "action": "whatsapp",
+        "status": "available",
+        "hidden": false
       }
     ]
   },
@@ -396,9 +269,9 @@
     "title": "Start learning in [[4 simple steps]]",
     "items": [
       {
-        "icon": "ri-survey-line",
-        "title": "Take the placement test",
-        "text": "Ten online questions give us a first estimate of your level."
+        "icon": "ri-compass-3-line",
+        "title": "Pick your level",
+        "text": "Read what each CEFR level means, from A1 to C1, and choose where you think you are."
       },
       {
         "icon": "ri-calendar-check-line",
@@ -444,9 +317,9 @@
         "label": "Students taught"
       },
       {
-        "value": 18,
+        "value": 6,
         "suffix": "",
-        "label": "Certified teachers"
+        "label": "Years teaching English"
       },
       {
         "value": 96,
@@ -506,6 +379,12 @@
         "text": "Went from B1 to a TOEFL score of 104 in one year and got into his first-choice engineering programme."
       }
     ]
+  },
+  "videos": {
+    "label": "Watch",
+    "title": "See a Tawer class [[in action]]",
+    "text": "Short videos from our live online lessons, students and teachers.",
+    "items": []
   },
   "reviews": {
     "label": "Testimonials",
@@ -576,7 +455,8 @@
         ],
         "excluded": [
           "Lessons on your own schedule"
-        ]
+        ],
+        "hidden": false
       },
       {
         "name": "Private course",
@@ -591,7 +471,8 @@
           "IELTS, STEP or business options",
           "Progress notes after every lesson"
         ],
-        "excluded": []
+        "excluded": [],
+        "hidden": false
       },
       {
         "name": "Customize your own",
@@ -606,7 +487,8 @@
           "Choose how many lessons",
           "Your times, live online"
         ],
-        "excluded": []
+        "excluded": [],
+        "hidden": false
       }
     ]
   },
@@ -618,7 +500,7 @@
     "items": [
       {
         "q": "How do I know which level to join?",
-        "a": "Take our free 3-minute online placement test, then a short speaking check with a teacher during your free trial lesson. We place you in the right CEFR level, from A1 to C1."
+        "a": "Pick the level that sounds most like you, then a teacher does a short speaking check during your free trial lesson. We place you in the right CEFR level, from A1 to C1."
       },
       {
         "q": "How many students are in a class?",

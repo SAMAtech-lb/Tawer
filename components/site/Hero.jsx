@@ -5,7 +5,7 @@ import { U } from "@/lib/site-helpers";
 
 const FACES = ["1494790108377-be9c29b29330", "1507003211169-0a1dd7228f2d", "1534528741775-53994a69daeb", "1500648767791-00dcc994a43e"];
 
-export default function Hero({ C }) {
+export default function Hero({ C, wa }) {
   const h = C.hero || {};
   return (
     <section className="hero">
@@ -15,7 +15,7 @@ export default function Hero({ C }) {
           <h1><Rich text={h.title} hl="hl" /></h1>
           <p><Rich text={h.text} /></p>
           <div className="hero__btns">
-            <a href="#test" className="btn btn--orange btn--lg"><span><Rich text={h.button1} /></span> <i className="ri-arrow-right-line" /></a>
+            <a {...wa("wa.trial")} className="btn btn--orange btn--lg"><i className="ri-whatsapp-line" /> <span><Rich text={h.button1} /></span></a>
             <a href="#courses" className="btn btn--outline btn--lg"><Rich text={h.button2} /></a>
           </div>
           <div className="trust">

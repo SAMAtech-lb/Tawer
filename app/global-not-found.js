@@ -5,6 +5,7 @@ import "remixicon/fonts/remixicon.css";
 import "./(site)/site.css";
 import { cookies, headers } from "next/headers";
 import { fontVariables } from "@/lib/fonts";
+import { Logo } from "@/components/Logo";
 import { LANGS, browserLang } from "@/lib/ui-strings";
 
 export const metadata = { title: "Page not found · Tawer Academy", robots: { index: false, follow: true } };
@@ -24,8 +25,7 @@ export default async function GlobalNotFound() {
       <body suppressHydrationWarning>
         <main className="nf">
           <a href="/" className="logo" aria-label="Tawer Academy">
-            <span className="logo__mark">T<i /></span>
-            <span className="logo__text">Tawer<small>Academy</small></span>
+            <Logo className="logo__img" />
           </a>
           <p className="nf__code" aria-hidden="true">404</p>
           <h1>{T.title}</h1>

@@ -24,7 +24,7 @@ export async function GET() {
     ...(realPhone(C.contact?.phone) ? [`- Phone: ${realPhone(C.contact.phone)}`] : []),
     "",
     "## Courses",
-    ...arr(C.courses?.items).map((c) => `- ${line(c.title)}${c.level ? ` (${line(c.level)})` : ""}: ${line(c.desc)}`),
+    ...arr(C.courses?.items).filter((c) => !c.hidden && c.status !== "disabled").map((c) => `- ${line(c.title)}${c.level ? ` (${line(c.level)})` : ""}${c.status === "soon" ? " (coming soon)" : ""}: ${line(c.desc)}`),
     "",
     "## Levels",
     ...arr(C.levels?.items).map((l) => `- ${line(l.code)} ${line(l.name)}`),

@@ -88,33 +88,10 @@ export function SelectionBubble() {
 }
 
 /* ---------- Single (not translated) field ---------- */
-function Answers({ obj, onChange }) {
-  if (!Array.isArray(obj.a)) obj.a = ["", "", "", ""];
-  while (obj.a.length < 4) obj.a.push("");
-  const [correct, setCorrect] = useState(+obj.c || 0);
-  const [name] = useState(() => "c" + Math.random().toString(36).slice(2));
-  return (
-    <div className="field field--wide">
-      <span>Answers</span>
-      <div className="answers">
-        {obj.a.slice(0, 4).map((a, i) => (
-          <div key={i} className={"answer" + (correct === i ? " correct" : "")}>
-            <b>{"ABCD"[i]}</b>
-            <input type="text" aria-label={`Answer ${"ABCD"[i]}`} defaultValue={a} onChange={(e) => { obj.a[i] = e.target.value; onChange(); }} />
-            <label><input type="radio" name={name} defaultChecked={correct === i} onChange={() => { obj.c = i; setCorrect(i); onChange(); }} /> Correct</label>
-          </div>
-        ))}
-      </div>
-      <small>Pick which answer is correct. Visitors also get an &quot;I don&apos;t know&quot; option automatically.</small>
-    </div>
-  );
-}
-
 export function Field({ def, obj, onChange }) {
   const val = getP(obj, def.k);
   const set = (v) => { setP(obj, def.k, v); onChange(); };
   const wide = def.wide ? " field--wide" : "";
-  if (def.type === "answers") return <Answers obj={obj} onChange={onChange} />;
   if (def.type === "checkbox") {
     return <label className={"field check" + wide}><input type="checkbox" defaultChecked={!!val} onChange={(e) => set(e.target.checked)} />{def.label}</label>;
   }

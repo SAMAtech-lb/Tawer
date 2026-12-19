@@ -44,7 +44,7 @@ Business English, Corporate Training; live online only, the in-person option was
 - **Language:** [proxy.js](proxy.js) (Next 16's name for middleware) picks it per visit and passes `x-tawer-lang`; the site
   layout sets `<html lang dir>`. The page is fully rendered on the server (good for Google and no flash of English).
 - **Server vs client components:** sections without interaction (Hero, About, Why, Pricing, FAQ, Blog, Footer…) are server
-  components; interactive ones (Header, Levels, Courses, PlacementTest, Stories, Reviews, RequestForms, the whole
+  components; interactive ones (Header, Levels, Courses, Stories, Videos, Reviews, RequestForms, the whole
   dashboard) are client components (`"use client"`). Client components get `t()` and WhatsApp links from `SiteContext`.
 - **Formatting** (`[[word]]`, `**word**`, new lines) is rendered by [components/Rich.jsx](components/Rich.jsx) as React
   elements, never as HTML.
@@ -69,9 +69,9 @@ Business English, Corporate Training; live online only, the in-person option was
   and components/admin/schema.js. (lib/content.js takes the allowed sections from content.en.json.)
 
 ### Page sections (in order)
-hero → strip (exam prep) → #about (founding story + 4 value ticks) → #levels → #courses →
-#test (placement quiz) → #how → why (3 value props + stats) → #stories (auto-scrolling success-story cards) →
-#reviews (testimonials) → #pricing → #faq → #blog → cta → #contact
+hero → #about (founding story + 4 value ticks) → #levels → #courses →
+#how → why (3 value props + stats) → #stories (auto-scrolling success-story cards) →
+#videos (featured YouTube videos; hidden while none are saved) → #reviews (testimonials) → #pricing → #faq → #blog → cta → #contact
 
 There is **no team/teachers section** (removed on purpose).
 
@@ -86,7 +86,7 @@ There is **no team/teachers section** (removed on purpose).
   not as `**` / `[[ ]]`. Selecting words shows a **B / Colour** bubble (`selTool`), and Ctrl+B also works. The box still
   saves the same marks (`htmlToMarks`/`marksToHtml`); a round-trip test over all 448 boxes changed no text. "lines"
   fields (one item per line) stay plain textareas. Fields that are the same in both languages (numbers, codes, phone, email, links,
-  exam names, story results, the English placement test) appear once. A badge on each section tab counts English
+  exam names, story results) appear once. A badge on each section tab counts English
   texts with no Arabic yet. "View site" + "عربي" open the site in each language. Mark new non-translatable text
   fields with `{ tr: false }`. Moving or deleting list items keeps the `ar` lists aligned. The dashboard's own
   labels stay English.
@@ -99,7 +99,7 @@ There is **no team/teachers section** (removed on purpose).
   and renders Arabic on the server (no flash of English). Fixed interface text (nav, buttons, form, quiz) is in
   `UI.ar` in ui-strings.js. Components use `t(key, "English fallback", vars)` (from `SiteContext` or a `t` prop);
   add the Arabic key to `UI.ar` for new interface text.
-- **Placement-test questions stay English** (it tests English). Phone, email and links aren't translated.
+- Phone, email and links aren't translated.
 - **RTL CSS:** the RTL block near the end of [app/(site)/site.css](app/(site)/site.css). Arabic fonts are Cairo (headings) and
   Tajawal (body). Text blocks use `unicode-bidi: plaintext`, so untranslated English keeps correct punctuation.
   Numbers like 2,500+ and $89 stay left-to-right.
@@ -141,7 +141,7 @@ dashboard once deployed. Stories are in `stories.items`, testimonials in `review
 - The favicon ([app/icon.svg](app/icon.svg)) and `theme-color` (layouts' `viewport`) use the same palette.
 
 ### Conventions
-- Content (courses, reviews, stories, quiz questions…) lives in [data/](data/) JSON (defaults) and the database,
+- Content (courses, reviews, stories…) lives in [data/](data/) JSON (defaults) and the database,
   never hardcoded in components.
 - Photos use `next/image` with `U(id)`; the loader ([lib/image-loader.js](lib/image-loader.js)) asks Unsplash for
   each size. Give every `<Image>` width/height (its real ratio) and `sizes`; only the hero has `priority`.
@@ -149,6 +149,19 @@ dashboard once deployed. Stories are in `stories.items`, testimonials in `review
   [next.config.mjs](next.config.mjs), or the browser blocks it.
 - Public API errors never include `e.message` (log it with `console.error`, return a plain message).
 - Use the CSS variables in `:root` for colors/fonts instead of raw values.
+- **Logo:** the client's TAWER Academy logo, redrawn as SVG in [components/Logo.jsx](components/Logo.jsx) (`Logo` =
+  wordmark + "Academy", `LogoMark` = the "T" with the arrow), drawn in `currentColor` (purple on white, white on purple).
+  Used in the header, footer, 404 page and dashboard; the favicon is the white T on purple. The client's original
+  square JPG is in [public/brand/](public/brand/) and is the JSON-LD organisation logo.
+- **Courses:** `status` (`available` | `disabled` | `soon`) and `hidden` per course. `disabled` = greyed-out card
+  (`.course--off`: grey photo, faded text), "Not available right now", no button. `soon` = greyed out too, plus the
+  "Coming soon" badge and an active "I'm interested" (WhatsApp `wa.interest`, or its form for corporate/custom). Category `exam` = exam-prep card: only the expected time
+  (`dur`), no price/description, "Ask on WhatsApp" (`wa.exam`). Pricing plans have `hidden` too (annual plan / family
+  package are prepared hidden while tested on WhatsApp). Hidden/coming-soon courses are left out of the JSON-LD.
+- **Videos:** `videos.items` = `{ url, title }`; any YouTube link (`youtubeId()` in site-helpers). Thumbnail from
+  i.ytimg.com, player from youtube-nocookie.com only after a click (both allowed in the CSP).
+- **Dev cache:** saved content is cached 10 min (`unstable_cache`). After changing the DB by hand, delete
+  `.next/dev/cache/fetch-cache` and restart `npm run dev` (Next 16 keeps it there, not in `.next/cache`).
 - Contact details in the JSON-LD are placeholders (`+000 00 000 000`).
 
 ## History / decisions
@@ -346,3 +359,32 @@ dashboard once deployed. Stories are in `stories.items`, testimonials in `review
 - **2026-11-10** — Added the 33 Claude SEO skills to the project's [.claude/skills/](.claude/skills/) (copied from the
   global install, 2.5 MB; the 1.4 GB Python/Chromium runtime was left out and is git-ignored). Not in skills-lock.json
   (that file belongs to the `npx skills` CLI); the source is noted under *Tooling installed*.
+- **2026-11-11** — Ran the project (`npm install` was needed: `next` was missing; Next 16 writes an `AGENTS.md` on first
+  dev start). Client's palette PDF checked: it is the palette already in use, no stray colours found, nothing changed.
+  **Client logo added:** the three logo JPGs (T mark, TAWER, TAWER Academy) were redrawn as SVG paths in
+  `components/Logo.jsx`, in flat `#6A0DAD` (the JPGs had an off-palette gradient). The "Academy" line is Lexend 300
+  (weight added in lib/fonts.js). It replaces the old CSS "T" box + text in the header (50px, 42px on phones), footer
+  (white), 404 page and dashboard brand; the favicon is now the T mark. The square JPG is in `public/brand/` and is the
+  JSON-LD logo. Checked with headless Edge (agent-browser isn't installed on this machine): the SVG overlaid on the
+  original matches; header EN/AR at 1440, 768; footer, 404, dashboard login, favicon at 16–128px OK.
+  ui-taste fix: logo enlarged from 46px to 50px so it balances the header buttons.
+- **2026-11-11** — Client asked to remove the purple top strip (phone, email, hours, intake news, social icons). Removed
+  `Topbar.jsx`, its render in `app/(site)/page.js` and its CSS (+ unused `.hide-sm`); `SocialLink` moved to
+  `components/site/SocialLink.jsx` (the footer uses it). Contact details still show in the footer/contact section.
+  Checked EN/AR at 1440: header is now the first thing on the page, no gap. Also created a local `.env` with a test
+  `ADMIN_PASSWORD` (git-ignored).
+- **2026-11-11** — Client asked to remove the "We prepare students for" exam strip under the hero. Removed `ExamStrip`, its CSS, the dashboard "Exams strip" card, the `exams` content (EN + AR JSON) and the `a11y.exams` string. Note: a copy of the site saved earlier in the database may still hold an `exams` section; it is simply ignored. Checked EN at 1440: the hero now leads straight into About.
+- **2026-11-11** — About badge: the number was tiny and low because `.about__badge span` (14px) also hit the Counter's own `<span>`; now `.about__badge > span`. Years changed 9 → 6 in `data/content.en.json` (`about.years`). Checked at 412 and 1440 wide. Note: the story box still says "since 2017".
+- **2026-11-11** — **Placement test removed** at the client's request: `PlacementTest.jsx`, its section, CSS (`.test`, `.quiz*`, `.ladder`, `.gap`, `.link-test`), the `test` content (EN + AR), the dashboard tab and its `answers` field type, the menu/footer links, the header "Find my level" link and the `quiz.*`/`nav.test`/`footer.test`/`header.findLevel` strings. The hero's main button is now "Book a free trial lesson" (WhatsApp). Text that mentioned the test was reworded (EN + AR): How it works step 1 is now "Pick your level", the "which level" FAQ answer, and the SEO/share descriptions. The dashboard now drops saved sections that no longer exist (`knownSections` in AdminApp.jsx), so an old saved `test`/`exams` section can't block saving. Checked EN/AR at 1440: no test text left, pages and /admin load.
+  Correction: the dashboard login screen needs **both** `ADMIN_PASSWORD` and `DATABASE_URL` (it stops at "The database isn't set up" otherwise).
+- **2026-12-19** — Connected the local app to Neon (`DATABASE_URL` in `.env`). The database held a saved copy from 2026-11-10 that was identical to the old defaults (0 differences) and hid the 2026-11-11 changes (hero button, 6 years, no placement test). Deleted it with the user's OK (backup kept outside the repo); `site_content` is empty, so the site uses the JSON files again. `content_history` was left untouched (restoring an old version from History would bring the old text back).
+- **2026-12-19** — **Client notes reviewed** (plan approved by the user). Already done: founding story, 3 value props, no team, stories before testimonials, no in-person, community box, per-course "starting from" pricing, discounts without amounts, only two forms. Built:
+  - **Coming soon** courses (Business English, Corporate Training, TOEFL ITP) with "I'm interested" → WhatsApp (option a; corporate keeps its form).
+  - **Exam-prep cards** (IELTS, STEP new, TOEFL ITP replaces iBT): expected time only, "Ask on WhatsApp"; IELTS "Avg. band" badge removed.
+  - **Hide switch** for courses and plans (dashboard), for the annual plan / family package test.
+  - **Featured videos** section + dashboard tab (YouTube links, click to play).
+  - Stat "18 certified teachers" → "6 years teaching English". Course grid now 3 columns (9 cards = 3 full rows). Removed obsolete `interest-cohort` from Permissions-Policy.
+  Levels section unchanged (the admin edits its content). Exam timelines and TOEFL are placeholders for the admin.
+  **Database:** a dashboard save at 17:43 (only edit: hero label typo "onlline") hid the new cards. With the user's OK it was updated: new courses + stats + plan switches copied in, typo fixed; the previous version is in History.
+  Checked: EN/AR at 1440 and an emulated 390px phone (no overflow, no exceptions), play button loads the player with no CSP errors, WhatsApp messages, YouTube link parsing, dashboard fields (login via headless Edge, saves blocked). ui-taste fixes: exam-card footer wrapped onto 2 lines, STEP reused the IELTS photo, a lone 9th card in a 4-column grid, Arabic TOEFL level left at B2–C1.
+- **2026-12-19** — Courses can be **disabled** (greyed out, "Not available right now", no button), and disabled ones can **show as coming soon** (greyed, purple badge, "I'm interested" stays active). One dashboard Status select: Available / Disabled (greyed out) / Disabled, show as coming soon; existing `soon` courses kept working with no DB change. Disabled courses are left out of llms.txt; only available ones go in the JSON-LD. Checked EN/AR at 1440 with a temporarily disabled course (server run against an unreachable DB so the JSON defaults showed; reverted afterwards).
