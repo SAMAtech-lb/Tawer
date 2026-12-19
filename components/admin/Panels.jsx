@@ -1,9 +1,10 @@
 "use client";
 /* Smaller dashboard pieces: login screen, welcome guide, version history dialog, unsaved-changes bar. */
 import { useEffect, useRef, useState } from "react";
+import { LogoMark } from "../Logo";
 
 export function Brand() {
-  return <div className="brand"><span className="brand__mark">T</span><div><b>Tawer Academy</b><small>Content dashboard</small></div></div>;
+  return <div className="brand"><span className="brand__mark"><LogoMark /></span><div><b>Tawer Academy</b><small>Content dashboard</small></div></div>;
 }
 
 export function Login({ message, onLogin }) {

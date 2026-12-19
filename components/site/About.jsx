@@ -1,19 +1,8 @@
-/* The exams strip under the hero, and the "About" section (founding story + four points). */
+/* The "About" section (founding story + four points). */
 import Image from "next/image";
 import Rich from "../Rich";
 import { Counter } from "./Effects";
 import { arr, U } from "@/lib/site-helpers";
-
-export function ExamStrip({ C, t }) {
-  return (
-    <section className="strip" aria-label={t("a11y.exams", "Exam preparation")}>
-      <div className="container">
-        <p><Rich text={C.exams?.label} /></p>
-        <ul>{arr(C.exams?.items).map((x, i) => <li key={i}><i className="ri-medal-line" /> <Rich text={x} /></li>)}</ul>
-      </div>
-    </section>
-  );
-}
 
 export default function About({ C }) {
   const a = C.about || {};

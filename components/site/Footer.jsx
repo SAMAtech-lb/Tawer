@@ -1,6 +1,7 @@
 /* Footer: about text + social icons, course & academy links, "Join our community" (WhatsApp / Telegram). */
 import Rich from "../Rich";
-import { SocialLink } from "./Topbar";
+import { Logo } from "../Logo";
+import { SocialLink } from "./SocialLink";
 import { safeUrl } from "@/lib/site-helpers";
 
 function CommunityButton({ C, name, className, icon, label }) {
@@ -16,7 +17,7 @@ export default function Footer({ C, t }) {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <a href="#top" className="logo logo--light"><span className="logo__mark">T<i /></span><span className="logo__text">Tawer<small>Academy</small></span></a>
+          <a href="#top" className="logo logo--light" aria-label={t("a11y.home", "Tawer Academy home")}><Logo className="logo__img" /></a>
           <p><Rich text={C.footer?.about} /></p>
           <div className="footer__social">
             <SocialLink C={C} name="instagram" label="Instagram" icon="ri-instagram-line" />
@@ -39,7 +40,6 @@ export default function Footer({ C, t }) {
           <a href="#about">{t("footer.about", "About us")}</a>
           <a href="#stories">{t("footer.stories", "Success stories")}</a>
           <a href="#levels">{t("footer.levels", "Levels (CEFR)")}</a>
-          <a href="#test">{t("footer.test", "Placement test")}</a>
           <a href="#blog">{t("footer.blog", "Blog")}</a>
         </div>
         <div>

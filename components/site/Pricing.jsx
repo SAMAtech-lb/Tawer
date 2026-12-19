@@ -1,4 +1,5 @@
-/* Prices per course (starting prices only, never discount amounts) + "Ways to save". */
+/* Prices per course (starting prices only, never discount amounts) + "Ways to save".
+ * Plans marked hidden in the dashboard (e.g. an offer still being tested on WhatsApp) are not shown. */
 import Rich from "../Rich";
 import { OpenFormLink } from "./Effects";
 import { arr, plain } from "@/lib/site-helpers";
@@ -14,7 +15,7 @@ export default function Pricing({ C, t, wa }) {
           <p><Rich text={p.text} /></p>
         </div>
         <div className="plans">
-          {arr(p.plans).map((plan, i) => {
+          {arr(p.plans).filter((plan) => !plan.hidden).map((plan, i) => {
             const btn = "btn " + (plan.popular ? "btn--orange" : "btn--outline");
             return (
               <article className={"plan reveal" + (plan.popular ? " plan--pop" : "")} key={i}>

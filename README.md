@@ -21,7 +21,7 @@ app/
   icon.svg                     browser-tab icon
 components/
   Rich.jsx                     shows [[highlight]] / **bold** / new lines as real elements (never as HTML)
-  site/                        one component per section: Header, Hero, About, Levels, Courses, PlacementTest,
+  site/                        one component per section: Header, Hero, About, Levels, Courses,
                                Why, Stories, Reviews, Pricing, Sections (FAQ, blog, banner), Contact,
                                RequestForms, Footer, Topbar, Effects (reveal, counters, back to top), SiteContext
   admin/                       AdminApp, schema (the sections & fields of the dashboard), Fields (English|Arabic

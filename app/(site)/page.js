@@ -5,14 +5,13 @@ import { jsonLd, makeT, makeWa, plain, waNumber } from "@/lib/site-helpers";
 import { LANG_ALTERNATES, SHARE_IMAGE, SITE_URL, pageUrl, structuredData } from "@/lib/seo";
 import { SiteProvider } from "@/components/site/SiteContext";
 import { BackToTop, RevealObserver } from "@/components/site/Effects";
-import Topbar from "@/components/site/Topbar";
 import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
-import About, { ExamStrip } from "@/components/site/About";
+import About from "@/components/site/About";
 import Levels from "@/components/site/Levels";
 import Courses from "@/components/site/Courses";
-import PlacementTest from "@/components/site/PlacementTest";
 import Why, { HowItWorks } from "@/components/site/Why";
+import Videos from "@/components/site/Videos";
 import Stories from "@/components/site/Stories";
 import Reviews from "@/components/site/Reviews";
 import Pricing from "@/components/site/Pricing";
@@ -51,18 +50,16 @@ export default async function HomePage() {
   return (
     <SiteProvider lang={lang} ui={ui} waNum={num}>
       {structuredData(C, lang).map((block, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(block) }} />)}
-      <Topbar C={C} />
       <Header />
       <main id="top">
-        <Hero C={C} />
-        <ExamStrip C={C} t={t} />
+        <Hero C={C} wa={wa} />
         <About C={C} />
         <Levels levels={C.levels || {}} />
         <Courses courses={C.courses || {}} />
-        <PlacementTest test={C.test || {}} />
         <HowItWorks C={C} />
         <Why C={C} />
         <Stories stories={C.stories || {}} />
+        <Videos videos={C.videos || {}} />
         <Reviews reviews={C.reviews || {}} />
         <Pricing C={C} t={t} wa={wa} />
         <Faq C={C} wa={wa} />

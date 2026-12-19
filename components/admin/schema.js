@@ -1,5 +1,5 @@
 /* The dashboard's sections and fields. Each field: F(path, label, type, options).
- * Types: text, textarea, lines (one item per line), number, select, checkbox, url, answers (placement test).
+ * Types: text, textarea, lines (one item per line), number, select, checkbox, url.
  * Text fields are edited in English and Arabic side by side, unless marked { tr: false }.
  * Adding a field to the website? Add its editor here (and its default text in data/content.*.json). */
 
@@ -47,7 +47,6 @@ export const TABS = [
         F("hero.clubTitle", "Event card title"), F("hero.clubText", "Event card text"),
         F("hero.certTitle", "Certificate card title"), F("hero.certText", "Certificate card text"),
       ] },
-      { title: "Exams strip", fields: [F("exams.label", "Label", "text", { wide: true }), LINES("exams.items", "Exams", { tr: false, hint: "Official exam names, the same in both languages." })] },
     ] },
   { id: "about", label: "About", icon: "ri-information-line", desc: "The “About” section: who you are, your founding story and the four short points.", anchor: "#about",
     cards: [
@@ -66,27 +65,20 @@ export const TABS = [
         fields: [F("code", "Code", "text", { tr: false, placeholder: "e.g. B2" }), F("name", "Name"), F("weeks", "Weeks", "number"), F("hours", "Teaching hours", "number"),
           TXT("intro", "Intro", { rows: 2 }), LINES("can", "After this level you can…")] } },
     ] },
-  { id: "courses", label: "Courses", icon: "ri-book-2-line", desc: "The course cards with their price, duration and format.", anchor: "#courses",
+  { id: "courses", label: "Courses", icon: "ri-book-2-line", desc: "The course cards with their price, duration and format. Exam prep cards show only the expected time and a WhatsApp button.", anchor: "#courses",
     cards: [
       { title: "Section text", formatTip: true, fields: [F("courses.label", "Small label"), F("courses.title", "Heading")] },
-      { title: "Courses", sub: NO_PHOTO, list: { p: "courses.items", noun: "course", title: (x) => x.title,
-        make: () => ({ cat: "adults", title: "New course", level: "", dur: "", mode: "Live online", price: null, img: FILL, desc: "", badge: "", action: "whatsapp" }),
+      { title: "Courses", sub: `${NO_PHOTO} Courses in the \u201cExam prep\u201d category show only the expected time (no price or description) and an \u201cAsk on WhatsApp\u201d button.`,
+        list: { p: "courses.items", noun: "course", title: (x) => [x.title, x.hidden ? "hidden" : { soon: "coming soon", disabled: "disabled" }[x.status] || ""].filter(Boolean).join(" \u00b7 "),
+        make: () => ({ cat: "adults", title: "New course", level: "", dur: "", mode: "Live online", price: null, img: FILL, desc: "", badge: "", action: "whatsapp", status: "available", hidden: false }),
         fields: [F("title", "Title"), F("cat", "Category (filter)", "select", { options: CAT }),
-          F("level", "Level / ages"), F("dur", "Duration"), F("mode", "Format"),
-          F("price", "Price from ($ per course)", "number", { nullable: true, hint: "Leave empty to show \"Custom quote\"." }),
-          F("action", "The \u201cEnquire\u201d button opens", "select", { options: [["whatsapp", "WhatsApp"], ["corporate", "The Corporate training form"], ["custom", "The Build-your-own-course form"]] }),
+          F("status", "Status", "select", { options: [["available", "Available"], ["disabled", "Disabled (greyed out)"], ["soon", "Disabled, show as coming soon"]],
+            hint: "Disabled: the card is greyed out, with no price or button. Coming soon: greyed out with a \u201cComing soon\u201d badge and an \u201cI\u2019m interested\u201d button." }),
+          F("hidden", "Hide this course from the website", "checkbox"),
+          F("level", "Level / ages"), F("dur", "Duration / expected time", "text", { hint: "For exam prep this is the expected time, e.g. About 3 weeks." }), F("mode", "Format"),
+          F("price", "Price from ($ per course)", "number", { nullable: true, hint: "Leave empty to show \"Custom quote\". Not shown for exam prep, disabled or coming-soon courses." }),
+          F("action", "The button opens", "select", { options: [["whatsapp", "WhatsApp"], ["corporate", "The Corporate training form"], ["custom", "The Build-your-own-course form"]] }),
           F("badge", "Badge on photo", "text", { hint: "Optional, e.g. Best seller" }), TXT("desc", "Description", { rows: 2 })] } },
-    ] },
-  { id: "test", label: "Placement test", icon: "ri-survey-line", desc: "The free placement test: the intro text, the 10 questions and the result for each level.", anchor: "#test",
-    cards: [
-      { title: "Section text", formatTip: true, fields: [F("test.label", "Small label"), F("test.title", "Heading"), TXT("test.text", "Text"),
-        LINES("test.perks", "Bullet points"), F("test.startTitle", "Start card title"), TXT("test.startText", "Start card text", { wide: false })] },
-      { title: "Questions", sub: "Write ___ (three underscores) where the gap is.", list: { p: "test.questions", noun: "question", title: (x) => x.q,
-        make: () => ({ q: "", a: ["", "", "", ""], c: 0 }),
-        fields: [F("q", "Question", "text", { tr: false, wide: true, placeholder: "e.g. She ___ a teacher." }), F("a", "Answers", "answers")] } },
-      { title: "Results", sub: "The score is split evenly across these results, lowest first.", list: { p: "test.results", noun: "result", title: (x) => `${x.code || "?"} · ${x.name || ""}`,
-        make: () => ({ code: "", name: "", course: "", text: "" }),
-        fields: [F("code", "Level code", "text", { tr: false }), F("name", "Level name"), F("course", "Recommended course", "text", { wide: true }), TXT("text", "Message", { rows: 2 })] } },
     ] },
   { id: "how", label: "How it works", icon: "ri-route-line", desc: "The four numbered steps that explain how to start.", anchor: "#how",
     cards: [
@@ -113,6 +105,15 @@ export const TABS = [
         fields: [F("result", "Result (big)", "text", { tr: false, placeholder: "e.g. 8.0 or A2 → B2" }), F("resultLabel", "Result label", "text", { placeholder: "e.g. IELTS band at 14" }),
           F("name", "Name"), F("role", "Description", "text", { placeholder: "e.g. Started at 10 · now 14" }), TXT("text", "Story", { rows: 3 })] } },
     ] },
+  { id: "videos", label: "Videos", icon: "ri-youtube-line", desc: "Featured YouTube videos, shown after the success stories. Paste a YouTube link and save; visitors press play to watch. The section is hidden while there are no videos.", anchor: "#videos",
+    cards: [
+      { title: "Section text", formatTip: true, fields: [F("videos.label", "Small label"), F("videos.title", "Heading"), TXT("videos.text", "Text", { rows: 2 })] },
+      { title: "Videos", sub: "Up to 3 videos look best. Any YouTube link works (youtube.com/watch?v=…, youtu.be/…, or a Shorts link).",
+        list: { p: "videos.items", noun: "video", title: (x) => x.title || x.url || "New video",
+        make: () => ({ url: "", title: "" }),
+        fields: [F("url", "YouTube link", "url", { tr: false, wide: true, placeholder: "https://www.youtube.com/watch?v=…" }),
+          F("title", "Title under the video", "text", { wide: true, hint: "Optional." })] } },
+    ] },
   { id: "reviews", label: "Reviews", icon: "ri-chat-quote-line", desc: "Short quotes from students and parents (the purple slider).", anchor: "#reviews",
     cards: [
       { title: "Section text", formatTip: true, fields: [F("reviews.label", "Small label"), F("reviews.title", "Heading")] },
@@ -125,9 +126,10 @@ export const TABS = [
       { title: "Section text", formatTip: true, fields: [F("pricing.label", "Small label"), F("pricing.title", "Heading"),
         TXT("pricing.text", "Text under the heading", { rows: 2 }), F("pricing.note", "Note under the plans", "text", { wide: true }),
         F("pricing.savingsTitle", "\"Ways to save\" heading", "text", { wide: true })] },
-      { title: "Plans", list: { p: "pricing.plans", noun: "plan", title: (x) => `${x.name || ""} · ${x.from != null && x.from !== "" ? `from $${x.from} per course` : "price on request"}`,
-        make: () => ({ name: "New plan", desc: "", from: null, popular: false, tag: "", action: "whatsapp", included: [], excluded: [] }),
-        fields: [F("name", "Plan name"), F("desc", "Short description"),
+      { title: "Plans", sub: "Tick “Hide this plan” to prepare an offer (e.g. an annual plan or family package) without showing it on the website yet.",
+        list: { p: "pricing.plans", noun: "plan", title: (x) => `${x.name || ""} · ${x.from != null && x.from !== "" ? `from $${x.from} per course` : "price on request"}${x.hidden ? " · hidden" : ""}`,
+        make: () => ({ name: "New plan", desc: "", from: null, popular: false, tag: "", action: "whatsapp", included: [], excluded: [], hidden: false }),
+        fields: [F("name", "Plan name"), F("desc", "Short description"), F("hidden", "Hide this plan from the website", "checkbox"),
           F("from", "Starting price ($ per course)", "number", { nullable: true, hint: "The minimum price for one course. Shown as \"Starting from\". Leave empty to show \"On request\"." }),
           F("action", "The button opens", "select", { options: [["whatsapp", "WhatsApp (ask for the price)"], ["custom", "The Build-your-own-course form"]] }),
           F("tag", "Tag", "text", { hint: "Optional, e.g. Most popular" }), F("popular", "Highlight this plan", "checkbox"),

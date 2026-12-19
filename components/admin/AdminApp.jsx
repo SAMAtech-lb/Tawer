@@ -14,6 +14,15 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
 };
 
+/* Saved content without sections that were removed from the site (e.g. an old "test" or "exams" section),
+ * because the server refuses to save unknown sections. */
+function knownSections(saved, defaults) {
+  const keep = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => k in defaults && k !== "ar"));
+  const out = keep(saved);
+  if (saved?.ar) out.ar = keep(saved.ar);
+  return out;
+}
+
 export default function AdminApp({ defaults }) {
   const [phase, setPhase] = useState("loading");      // loading | login | app
   const [loginMsg, setLoginMsg] = useState("");
@@ -43,7 +52,7 @@ export default function AdminApp({ defaults }) {
 
   const loadContent = useCallback(async () => {
     const data = await api("/api/content");
-    content.current = merge(clone(defaults), data.content || {});
+    content.current = merge(clone(defaults), knownSections(data.content, defaults));
     setBaseUpdatedAt(data.updatedAt);
     setDirty(false);
     setRev((r) => r + 1);
@@ -105,7 +114,7 @@ export default function AdminApp({ defaults }) {
 
   const replaceContent = (next, label) => {
     if (dirty && !confirm("You have unsaved changes. Replace them with this version?")) return;
-    content.current = merge(clone(defaults), next || {});
+    content.current = merge(clone(defaults), knownSections(next, defaults));
     setDirty(true);
     setRev((r) => r + 1);
     setHistory((h) => ({ ...h, open: false }));
