@@ -492,6 +492,42 @@
       }
     ]
   },
+  "products": {
+    "show": false,
+    "label": "Digital products",
+    "title": "Learn at your own pace with [[Tawer resources]]",
+    "text": "Books, guides and templates made by our teachers. Pay once and keep them forever.",
+    "note": "After paying, you receive your files by WhatsApp or email.",
+    "items": [
+      {
+        "type": "workbook",
+        "title": "English Practice Workbook",
+        "desc": "Exercises for every CEFR level with answer keys, to practise between lessons.",
+        "price": 15,
+        "tag": "New",
+        "buyUrl": "",
+        "hidden": false
+      },
+      {
+        "type": "guide",
+        "title": "Spelling Guide",
+        "desc": "The spelling rules learners mix up most, with short examples and practice lists.",
+        "price": 9,
+        "tag": "",
+        "buyUrl": "",
+        "hidden": false
+      },
+      {
+        "type": "ebook",
+        "title": "IELTS Writing Templates",
+        "desc": "Ready-to-use structures for Task 1 and Task 2, with band-7+ model answers.",
+        "price": 19,
+        "tag": "",
+        "buyUrl": "",
+        "hidden": false
+      }
+    ]
+  },
   "faq": {
     "label": "FAQ",
     "title": "Questions? [[We've got answers.]]",

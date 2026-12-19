@@ -330,6 +330,23 @@ input, select, textarea { accent-color: var(--purple); caret-color: var(--purple
 .saving p { font-size: 15px; }
 .saving p b { color: var(--dark); }
 .plan__price b + span { margin-left: 4px; }
+
+/* Digital products (one-time purchase) */
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.product { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; background: #fff; transition: transform .3s, box-shadow .3s; }
+.product:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.product__head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.product__icon { flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 24px; }
+.product:nth-child(3n+2) .product__icon { background: var(--accent-soft); color: var(--accent-dark); }
+.product__type { font-family: var(--head); font-size: 13px; font-weight: 600; color: var(--text); text-transform: uppercase; letter-spacing: .06em; }
+.product__tag { margin-inline-start: auto; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+.product h3 { font-size: 20px; margin-bottom: 8px; }
+.product p { font-size: 15px; margin-bottom: 22px; }
+.product__foot { margin-top: auto; display: grid; gap: 16px; padding-top: 18px; border-top: 1px dashed var(--line); }
+.product__foot .btn { width: 100%; }
+.product__price b { display: block; font-family: var(--head); font-size: 30px; font-weight: 700; color: var(--dark); line-height: 1.1; }
+.product__price small { font-size: 12.5px; }
+.product__price .product__quote { font-size: 18px; }
 .plans__note i { color: var(--primary); }
 
 /* FAQ */
@@ -532,7 +549,7 @@ html[lang="ar"] .label { letter-spacing: 0; }
  * (untranslated fields fall back to English) keeps correct punctuation, e.g. "answers." not ".answers". */
 [dir="rtl"] :is(h1, h2, h3, h4, p, li, blockquote, summary, small, b, label, legend, figcaption, .label, .course__lvl, .story__result span, .plan__tag, .course__badge) { unicode-bidi: plaintext; }
 /* Numbers with a suffix/prefix (2,500+ · 96% · $89) stay in their written order */
-[dir="rtl"] :is(.stats b, .about__badge b, .course__price, .plan__price b, .story__result b, .rating b) { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] :is(.stats b, .about__badge b, .course__price, .plan__price b, .product__price b, .story__result b, .rating b) { direction: ltr; unicode-bidi: isolate; }
 /* Arabic labels are longer: keep the navigation on one line */
 [dir="rtl"] .nav { gap: 18px; font-size: 15px; }
 [dir="rtl"] .nav a, [dir="rtl"] .header__right .btn { white-space: nowrap; }

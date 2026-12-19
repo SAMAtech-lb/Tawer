@@ -12,6 +12,7 @@ import Levels from "@/components/site/Levels";
 import Courses from "@/components/site/Courses";
 import Why, { HowItWorks } from "@/components/site/Why";
 import Videos from "@/components/site/Videos";
+import Products from "@/components/site/Products";
 import Stories from "@/components/site/Stories";
 import Reviews from "@/components/site/Reviews";
 import Pricing from "@/components/site/Pricing";
@@ -62,6 +63,7 @@ export default async function HomePage() {
         <Videos videos={C.videos || {}} />
         <Reviews reviews={C.reviews || {}} />
         <Pricing C={C} t={t} wa={wa} />
+        <Products C={C} t={t} wa={wa} />
         <Faq C={C} wa={wa} />
         <Blog C={C} />
         <CtaBand C={C} wa={wa} />

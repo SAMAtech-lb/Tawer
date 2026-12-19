@@ -71,7 +71,7 @@ Business English, Corporate Training; live online only, the in-person option was
 ### Page sections (in order)
 hero → #about (founding story + 4 value ticks) → #levels → #courses →
 #how → why (3 value props + stats) → #stories (auto-scrolling success-story cards) →
-#videos (featured YouTube videos; hidden while none are saved) → #reviews (testimonials) → #pricing → #faq → #blog → cta → #contact
+#videos (featured YouTube videos; hidden while none are saved) → #reviews (testimonials) → #pricing → #products (digital products; hidden until `products.show`) → #faq → #blog → cta → #contact
 
 There is **no team/teachers section** (removed on purpose).
 
@@ -158,6 +158,9 @@ dashboard once deployed. Stories are in `stories.items`, testimonials in `review
   "Coming soon" badge and an active "I'm interested" (WhatsApp `wa.interest`, or its form for corporate/custom). Category `exam` = exam-prep card: only the expected time
   (`dur`), no price/description, "Ask on WhatsApp" (`wa.exam`). Pricing plans have `hidden` too (annual plan / family
   package are prepared hidden while tested on WhatsApp). Hidden/coming-soon courses are left out of the JSON-LD.
+- **Digital products:** `products.show` (section switch, default off) + `products.items` = `{ type, title, desc, price,
+  tag, buyUrl, hidden }`. One-time price. "Buy now" opens `buyUrl` (any payment page) if set, else WhatsApp (`wa.product`).
+  Types/icons in `PRODUCT_TYPES` (components/site/Products.jsx), labels `ptype.*` in ui-strings.
 - **Videos:** `videos.items` = `{ url, title }`; any YouTube link (`youtubeId()` in site-helpers). Thumbnail from
   i.ytimg.com, player from youtube-nocookie.com only after a click (both allowed in the CSP).
 - **Dev cache:** saved content is cached 10 min (`unstable_cache`). After changing the DB by hand, delete
@@ -389,3 +392,4 @@ dashboard once deployed. Stories are in `stories.items`, testimonials in `review
   Checked: EN/AR at 1440 and an emulated 390px phone (no overflow, no exceptions), play button loads the player with no CSP errors, WhatsApp messages, YouTube link parsing, dashboard fields (login via headless Edge, saves blocked). ui-taste fixes: exam-card footer wrapped onto 2 lines, STEP reused the IELTS photo, a lone 9th card in a 4-column grid, Arabic TOEFL level left at B2–C1.
 - **2026-12-19** — Courses can be **disabled** (greyed out, "Not available right now", no button), and disabled ones can **show as coming soon** (greyed, purple badge, "I'm interested" stays active). One dashboard Status select: Available / Disabled (greyed out) / Disabled, show as coming soon; existing `soon` courses kept working with no DB change. Disabled courses are left out of llms.txt; only available ones go in the JSON-LD. Checked EN/AR at 1440 with a temporarily disabled course (server run against an unreachable DB so the JSON defaults showed; reverted afterwards).
 - **2026-12-19** — Merged `client-notes-updates` into `main` (fc5032d). Hosting decided: **Netlify free plan** (Vercel Hobby forbids commercial use). `clientIp()` in lib/auth.js now reads Netlify's `x-nf-client-connection-ip` first, so per-visitor login/form limits work there. Deploy env vars: `DATABASE_URL`, `ADMIN_PASSWORD`, `SESSION_SECRET`, `SITE_URL`, `NODE_VERSION=22`.
+- **2026-12-19** — New **Digital products** section (after Pricing) + dashboard tab: one-time-price products (e-book, workbook, guide, audio, video, bundle), per-product hide, optional payment link per product (else WhatsApp), and a **"Show this section on the website"** switch so the admin can prepare products before launch (off by default; 3 placeholder products EN + AR). Checked with the section temporarily on: EN desktop, EN/AR phone (390), no overflow, no exceptions; ui-taste fix: price stacked above a full-width button so all cards line up. Note: local `.env` `DATABASE_URL` fails (`password authentication failed`), likely after the Neon password reset; needs the new string.
